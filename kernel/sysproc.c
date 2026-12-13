@@ -1,6 +1,3 @@
-
-
-
 #include "types.h"
 #include "param.h"
 #include "proc.h"
@@ -46,6 +43,12 @@ int sys_getpid(struct trapframe *tf) {
   return p ? p->pid : -1;
 }
 
+int sys_getppid(struct trapframe *tf) {
+  (void)tf;
+  struct proc *p = myproc();
+  return p ? p->parent_pid : -1;
+}
+
 int sys_sleep(struct trapframe *tf) {
   int n;
   if (sys_argint(tf, 0, &n) < 0) return -1;
@@ -54,7 +57,6 @@ int sys_sleep(struct trapframe *tf) {
 }
 
 int sys_ps(struct trapframe *tf) {
-
   uint64 addr;
   int max;
   if (sys_argaddr(tf, 0, &addr) < 0 || sys_argint(tf, 1, &max) < 0) return -1;

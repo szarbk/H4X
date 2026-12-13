@@ -1,6 +1,3 @@
-
-
-
 #include "user.h"
 
 #define MAX_SHELL_LEVELS 8
@@ -22,11 +19,6 @@ static int read_line(char *buf, int cap) {
     char c;
     int r = read(0, &c, 1);
     if (r <= 0) return -1;
-
-
-
-
-
     if (c == '\n' || c == '\r' || c == 4) {
       uputs("\n");
       break;
@@ -66,6 +58,7 @@ static void help(void) {
   uputs("  pwd             print the current directory\n");
   uputs("\nProcesses and time:\n");
   uputs("  ps              list processes\n");
+  uputs("  getppid         print parent process id\n");
   uputs("  sleep TICKS     pause this shell for timer ticks\n");
   uputs("  uptime          print elapsed timer ticks\n");
   uputs("\nShell:\n");
@@ -184,7 +177,9 @@ void sh_main(void) {
     else if (!ustrcmp(argv[0], "rm")) {
       if (argc < 2) uputs("usage: rm PATH\n"); else cmd_rm(argv[1]);
     } else if (!ustrcmp(argv[0], "ps")) cmd_ps();
-    else if (!ustrcmp(argv[0], "sleep")) {
+    else if (!ustrcmp(argv[0], "getppid")) {
+      uprintf("%d\n", getppid());
+    } else if (!ustrcmp(argv[0], "sleep")) {
       if (argc < 2) {
         uputs("usage: sleep TICKS\n");
       } else {
